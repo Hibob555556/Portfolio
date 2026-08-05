@@ -17,6 +17,22 @@
     </item>
 
     <item>
+      <title>JavaScript vs WebAssembly: What a Water Simulation Actually Teaches Us</title>
+      <link>https://www.caydenlunt.com/blog/javascript-vs-webassembly-water-simulation.html</link>
+      <guid>https://www.caydenlunt.com/blog/javascript-vs-webassembly-water-simulation.html</guid>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
+      <description>An interactive, like-for-like water solver experiment about what WASM improves, what it does not, and how to measure the difference honestly.</description>
+    </item>
+
+    <item>
+      <title>Building Observable Incident Alerts with FastAPI, Kubernetes, Prometheus, and Grafana</title>
+      <link>https://www.caydenlunt.com/blog/building-observable-incident-alerts-fastapi-kubernetes-prometheus-grafana.html</link>
+      <guid>https://www.caydenlunt.com/blog/building-observable-incident-alerts-fastapi-kubernetes-prometheus-grafana.html</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
+      <description>How SmokeStack Ops turns simulated grill telemetry into a Kubernetes observability workflow with per-pod Prometheus scraping, Grafana dashboards, alert rules, and runbooks.</description>
+    </item>
+
+    <item>
       <title>Building ArkenDriver: Lessons Learned from Writing a WebDriver Client in Rust</title>
       <link>https://www.caydenlunt.com/blog/building-arkendriver-lessons-learned.html</link>
       <guid>https://www.caydenlunt.com/blog/building-arkendriver-lessons-learned.html</guid>
