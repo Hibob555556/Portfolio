@@ -444,6 +444,42 @@ ul {
     margin-top: 1rem;
 }
 
+.consultation-banner {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    border: 1px solid rgba(124, 240, 207, 0.34);
+    border-radius: var(--radius-xl);
+    background: radial-gradient(circle at 12% 10%, rgba(124, 240, 207, 0.18), transparent 32%), radial-gradient(circle at 88% 90%, rgba(129, 168, 255, 0.16), transparent 34%), linear-gradient(135deg, rgba(13, 27, 46, 0.99), rgba(8, 16, 29, 0.98));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.34);
+}
+
+.consultation-banner h2 {
+    max-width: 50rem;
+    margin-bottom: 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.consultation-outcomes {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.consultation-outcomes li { position: relative; padding-left: 1.25rem; color: #dce6fb; }
+.consultation-outcomes li::before { content: ""; position: absolute; left: 0; top: 0.7rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+.consultation-action { align-self: stretch; padding: 1.35rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.05); }
+.consultation-action .button { width: 100%; margin-top: 0.6rem; }
+.text-link { display: inline-block; margin-top: 1rem; color: #dffbf3; }
+
+@media (min-width: 768px) {
+    .consultation-banner { grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.7fr); align-items: center; }
+}
+
 .hero-metrics,
 .project-card ul {
     list-style: none;
