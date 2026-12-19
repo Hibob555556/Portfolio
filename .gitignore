@@ -1,0 +1,11 @@
+node_modules/
+_site/
+test-results/
+playwright-report/
+.lighthouseci/
+*.log
+coverage/
+visual-results/
+_reference/
+test-results-verify/
+playwright-report-verify/

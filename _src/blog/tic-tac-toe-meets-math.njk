@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {% include "meta.njk" %}
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="description" content="How a numeric board representation turns Tic-Tac-Toe win detection into a lesson about sums, indexes, and predicate logic." />
+  <meta name="keywords" content="Tic-Tac-Toe JavaScript, win condition algorithm, discrete mathematics, JavaScript arrays, programming math" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions" />
+  <meta property="og:description" content="How the right data representation replaces eight special cases with one general rule." />
+  <meta property="og:url" content="https://www.caydenlunt.com/blog/tic-tac-toe-meets-math.html" />
+  <meta property="og:site_name" content="Cayden Lunt Portfolio" />
+  <meta property="fb:app_id" content="966242223397117" />
+  <meta property="og:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <meta property="og:image:alt" content="Cayden Lunt software engineer portfolio card" />
+  <meta property="article:published_time" content="2026-08-28" />
+  <meta property="article:modified_time" content="2026-08-28" />
+  <meta property="article:author" content="Cayden Lunt" />
+  <meta property="article:section" content="Programming" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions" />
+  <meta name="twitter:description" content="How the right data representation replaces eight special cases with one general rule." />
+  <meta name="twitter:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <title>Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions</title>
+  <link rel="canonical" href="https://www.caydenlunt.com/blog/tic-tac-toe-meets-math.html" />
+  <link rel="alternate" type="application/rss+xml" title="Cayden Lunt Blog RSS" href="https://www.caydenlunt.com/blog/feed.xml" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../styles/normalize.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/large.css" media="(min-width: 768px)" />
+  <link rel="icon" href="../images/portfolio.ico" type="image/x-icon" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions",
+          "description": "How a numeric board representation turns Tic-Tac-Toe win detection into a lesson about sums, indexes, and predicate logic.",
+          "author": { "@type": "Person", "name": "Cayden Lunt", "url": "https://www.caydenlunt.com/" },
+          "publisher": { "@type": "Person", "name": "Cayden Lunt", "url": "https://www.caydenlunt.com/" },
+          "datePublished": "2026-08-28",
+          "dateModified": "2026-08-28",
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.caydenlunt.com/blog/tic-tac-toe-meets-math.html" },
+          "image": "https://www.caydenlunt.com/images/og-card.svg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://www.caydenlunt.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.caydenlunt.com/blog/" },
+            { "@type": "ListItem", "position": 3, "name": "Tic-Tac-Toe Meets Math", "item": "https://www.caydenlunt.com/blog/tic-tac-toe-meets-math.html" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip" tabindex="0" href="#content-start">Skip to content</a>
+  {% include "header.njk" %}
+  <div id="content-start" tabindex="-1"></div>
+  <main class="page-shell">
+    <article class="blog-article-shell" data-reveal>
+      <div class="blog-breadcrumbs"><a href="../index.html">Portfolio</a><span>/</span><a href="./">Blog</a></div>
+      <p class="eyebrow">Programming</p>
+      <h1>Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions</h1>
+      <div class="blog-meta">
+        <span>Published August 28, 2026</span>
+        <span>JavaScript</span>
+        <span>Discrete Mathematics</span>
+      </div>
+      <p class="hero-text">Choosing the right representation can turn eight special cases into one general rule. A small Tic-Tac-Toe project showed me how much mathematics can hide inside ordinary loops, indexes, and conditionals.</p>
+
+      <div class="blog-article-layout">
+        <section class="blog-article-body">
+          <h2>A familiar game, approached differently</h2>
+          <p>Tic-Tac-Toe is one of the first games many of us build while learning to program. The board is small, the rules are familiar, and there are only eight ways to win: three rows, three columns, and two diagonals.</p>
+          <p>That makes it tempting to list every winning combination in the code. For a 3×3 game, that is perfectly reasonable—and may even be the simplest production solution.</p>
+          <p>But I wanted to solve a slightly different problem: could the program recognize a win from the structure of the board instead of being told every winning arrangement?</p>
+          <p>That question turned a small JavaScript project into an unexpected exercise in algebra, summation, matrix-style indexing, and predicate logic.</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>Give each state a number</h2>
+          <p>The board begins as a two-dimensional array. Instead of storing <code>"X"</code> and <code>"O"</code>, I represent X as <code>1</code>, O as <code>-1</code>, and an empty cell as <code>0</code>.</p>
+          <div class="code-block">
+            <div class="code-block-label"><span>JavaScript</span><span>Board representation</span></div>
+            <pre><code>const board = [
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0]
+];</code></pre>
+          </div>
+          <p>This one decision does most of the algorithmic work. A line filled by X adds up to <code>3</code>; one filled by O adds up to <code>-3</code>. Every incomplete or mixed line produces a value between those extremes.</p>
+          <p>For a row occupied entirely by X:</p>
+          <p>\[1 + 1 + 1 = 3\]</p>
+          <p>The same row occupied by O becomes:</p>
+          <p>\[-1 + -1 + -1 = -3\]</p>
+          <p>For a board with width \(n\), a completed line therefore satisfies:</p>
+          <p>\[\left|\text{sum of line}\right| = n\]</p>
+          <p>For a normal 3×3 board, \(3 \Rightarrow X\) and \(-3 \Rightarrow O\). The absolute value tells us whether the line is complete, while the sign tells us who won. One test now works for both players.</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>Rows and columns are the same idea</h2>
+          <p>To check a horizontal win, add the values in each row:</p>
+          <div class="code-block">
+            <div class="code-block-label"><span>JavaScript</span><span>Horizontal wins</span></div>
+            <pre><code>function checkHorizontalWin(board) {
+  for (const row of board) {
+    const total = row.reduce((sum, cell) =&gt; sum + cell, 0);
+
+    if (Math.abs(total) === row.length) {
+      return total &gt; 0 ? "X wins!" : "O wins!";
+    }
+  }
+
+  return false;
+}</code></pre>
+          </div>
+          <p>Mathematically, the same operation can be written as:</p>
+          <p>\[\left|\sum_{j=0}^{n-1} B_{r,j}\right| = n\]</p>
+          <p>Here, \(B\) represents the board, \(r\) is the row being examined, and \(j\) moves through its columns. For a 3×3 game, that becomes:</p>
+          <p>\[|B_{r,0} + B_{r,1} + B_{r,2}| = 3\]</p>
+          <p>My first version checked specifically for totals of <code>3</code> and <code>-3</code>. Once I recognized the rule the code was expressing, I could replace those magic numbers with the row length.</p>
+          <p>Vertical detection uses the same rule in another direction. Instead of fixing the row and moving through its columns, we fix the column and move through the rows:</p>
+          <p>\[\left|\sum_{i=0}^{n-1} B_{i,c}\right| = n\]</p>
+          <p>These are not unrelated win conditions; they are the same mathematical property measured along different dimensions.</p>
+          <p>That reframes the problem. Instead of asking, “Which combinations should I check?” we can ask, “What property does every winning line share?”</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>Diagonals live in their indexes</h2>
+          <p>Rows and columns are straightforward because one index remains fixed. Diagonals become easy once we identify the relationship between their indexes.</p>
+          <p>On the diagonal running from top-left to bottom-right, the row and column indexes are equal:</p>
+          <p>\[i = j\]</p>
+          <p>For a 3×3 board, those positions are:</p>
+          <p>\[(0,0),\ (1,1),\ (2,2)\]</p>
+          <p>On the opposite diagonal, the indexes add up to one less than the board width:</p>
+          <p>\[i + j = n - 1\]</p>
+          <p>On a 3×3 board, those positions are:</p>
+          <p>\[(0,2),\ (1,1),\ (2,0)\]</p>
+          <div class="code-block">
+            <div class="code-block-label"><span>JavaScript</span><span>Diagonal wins</span></div>
+            <pre><code>function checkDiagonalWin(board) {
+  let leftToRight = 0;
+  let rightToLeft = 0;
+
+  for (let i = 0; i &lt; board.length; i++) {
+    leftToRight += board[i][i];
+    rightToLeft += board[i][board.length - 1 - i];
+  }
+
+  for (const total of [leftToRight, rightToLeft]) {
+    if (Math.abs(total) === board.length) {
+      return total &gt; 0 ? "X wins!" : "O wins!";
+    }
+  }
+
+  return false;
+}</code></pre>
+          </div>
+          <p>The complete diagonal conditions can be written as:</p>
+          <p>\[\left|\sum_{i=0}^{n-1} B_{i,i}\right| = n\]</p>
+          <p>and:</p>
+          <p>\[\left|\sum_{i=0}^{n-1} B_{i,n-1-i}\right| = n\]</p>
+          <p>I did not begin with equations. I began by looking at the indexes and noticing their patterns. The notation came afterward and gave a name to what the code was already doing.</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>A draw is a logic problem</h2>
+          <p>Detecting a full board uses a different kind of mathematics. There is no useful total to calculate; we only need to know whether an empty cell remains.</p>
+          <p>Because empty positions are represented by zero, the board is full when:</p>
+          <p>\[\forall i,j,\; B_{i,j} \neq 0\]</p>
+          <p>In plain English: for every row and column position, the value is not zero.</p>
+          <div class="code-block">
+            <div class="code-block-label"><span>JavaScript</span><span>Full-board check</span></div>
+            <pre><code>function isBoardFull(board) {
+  for (const row of board) {
+    for (const cell of row) {
+      if (cell === 0) return false;
+    }
+  }
+
+  return true;
+}</code></pre>
+          </div>
+          <p>The early return checks the inverse condition:</p>
+          <p>\[\exists i,j \text{ such that } B_{i,j} = 0\]</p>
+          <p>If even one such position exists, the board is not full. If the search finishes without finding one—and no player has won—the result is a draw.</p>
+          <p>The code looks like two loops and an <code>if</code> statement. Its mathematical description is predicate logic.</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>The math was already there</h2>
+          <p>What surprised me most was how little this felt like “doing math.” I was asking ordinary programming questions: How can one algorithm work for both players? What do all winning lines have in common? Which cells belong to a diagonal? How can I tell whether any empty squares remain?</p>
+          <p>Those practical questions naturally led to signed numbers, absolute values, summations, coordinate relationships, and universal and existential conditions. The programming problem gave the mathematics something concrete to describe.</p>
+          <p>For example, this loop:</p>
+          <div class="code-block">
+            <div class="code-block-label"><span>JavaScript</span><span>Column summation</span></div>
+            <pre><code>for (let i = 0; i &lt; board.length; i++) {
+  total += board[i][column];
+}</code></pre>
+          </div>
+          <p>implements:</p>
+          <p>\[\sum_{i=0}^{n-1} B_{i,c}\]</p>
+          <p>Similarly, <code>i + j === board.length - 1</code> is not an arbitrary programming condition. It is the equation describing every coordinate on the board’s opposite diagonal.</p>
+        </section>
+
+        <section class="blog-article-body">
+          <h2>The broader lesson</h2>
+          <p>Hard-coding all eight Tic-Tac-Toe wins would have worked. Avoiding that approach was valuable because it forced me to find the underlying properties of a win.</p>
+          <p>The complete model can be summarized in a few rules:</p>
+          <p>\[X = 1,\qquad O = -1,\qquad \text{Empty} = 0\]</p>
+          <p>Winning lines satisfy:</p>
+          <p>\[|\text{line sum}| = n\]</p>
+          <p>Diagonal membership is determined by:</p>
+          <p>\[i = j\]</p>
+          <p>or:</p>
+          <p>\[i + j = n - 1\]</p>
+          <p>And a full board satisfies:</p>
+          <p>\[\forall i,j,\; B_{i,j} \neq 0\]</p>
+          <p>The game is small, but the lesson transfers well. A collection of special cases can often be replaced by a property shared by every valid case. A thoughtful data representation can simplify the algorithm that operates on it. And code made of loops, indexes, and conditionals may already be expressing mathematical ideas—even when it looks nothing like classroom math.</p>
+          <p>I did not add mathematics to the program afterward. The mathematics was there all along.</p>
+          <p class="project-links"><a class="project-link-button project-link-button-accent" href="./">Back to blog</a></p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  {% include "footer.njk" %}
+
+  <script src="../scripts/main.js"></script>
+</body>
+
+</html>

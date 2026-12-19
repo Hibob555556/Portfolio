@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {% include "meta.njk" %}
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="description"
+    content="HelloAssembly is a small NASM x86-64 project showing Linux syscall output and Windows API console output side by side, with the actual assembly source explained." />
+  <meta name="keywords"
+    content="HelloAssembly, NASM x86-64, Linux syscall assembly, Windows x64 assembly, Cayden Lunt assembly project" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="HelloAssembly | NASM x86-64 Project Walkthrough" />
+  <meta property="og:description"
+    content="A project page for HelloAssembly showing Linux and Windows x86-64 NASM source, build flow, and the low-level differences between syscall and Win32 output." />
+  <meta property="og:url" content="https://www.caydenlunt.com/projects/hello-assembly.html" />
+  <meta property="og:site_name" content="Cayden Lunt Portfolio" />
+  <meta property="fb:app_id" content="966242223397117" />
+  <meta property="og:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cayden Lunt software engineer portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HelloAssembly | NASM x86-64 Project Walkthrough" />
+  <meta name="twitter:description"
+    content="See the actual NASM source for HelloAssembly, with notes on Linux syscalls, Windows API calls, and x86-64 calling conventions." />
+  <meta name="twitter:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <title>HelloAssembly | NASM x86-64 Project Walkthrough</title>
+  <link rel="canonical" href="https://www.caydenlunt.com/projects/hello-assembly.html" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../styles/normalize.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/large.css" media="(min-width: 768px)" />
+  <link rel="icon" href="../images/portfolio.ico" type="image/x-icon" />
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "HelloAssembly",
+            "codeRepository": "https://github.com/Hibob555556/HelloAssembly",
+            "programmingLanguage": ["NASM", "C"],
+            "runtimePlatform": ["Linux x86-64", "Windows x86-64"],
+            "description": "A small NASM project that prints Hello, World! using a Linux syscall implementation and a Windows API implementation.",
+            "author": {
+              "@type": "Person",
+              "name": "Cayden Lunt",
+              "url": "https://www.caydenlunt.com/"
+            },
+            "url": "https://www.caydenlunt.com/projects/hello-assembly.html"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://www.caydenlunt.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "HelloAssembly",
+                "item": "https://www.caydenlunt.com/projects/hello-assembly.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+</head>
+
+<body>
+  <a class="skip" tabindex="0" href="#content-start">Skip to content</a>
+  {% include "header.njk" %}
+  <div id="content-start" tabindex="-1"></div>
+  <main class="page-shell">
+    <article class="project-article-shell" data-reveal>
+      <div class="blog-breadcrumbs">
+        <a href="../index.html">Portfolio</a>
+        <span>/</span>
+        <span>HelloAssembly</span>
+      </div>
+
+      <p class="eyebrow">Low-Level Programming Project</p>
+      <h1>HelloAssembly</h1>
+      <div class="blog-meta">
+        <span>NASM x86-64</span>
+        <span>Linux and Windows</span>
+        <span>Actual source included below</span>
+      </div>
+      <p class="hero-text">
+        HelloAssembly is a small low-level programming project built to compare two very direct ways of doing the same
+        thing: printing a line to standard output in Linux and printing a line to the console in Windows. The programs
+        are intentionally small, which makes the assembly readable enough to show directly on the project page.
+      </p>
+
+      <div class="project-links">
+        <a class="project-link-button project-link-button-accent" href="https://github.com/Hibob555556/HelloAssembly"
+          target="_blank" rel="noopener">View on GitHub</a>
+        <a class="project-link-button" href="../index.html#work">Back to portfolio projects</a>
+      </div>
+
+      <div class="project-article-layout">
+        <section class="project-article-panel" data-reveal>
+          <h2>What this project shows</h2>
+          <p>
+            The Linux version exports a tiny assembly routine that a C driver calls three times. That keeps the
+            assembly focused on register setup and the `sys_write` syscall itself. The Windows version is a native
+            console program that calls `GetStdHandle`, `WriteFile`, and `ExitProcess` directly using the Windows x64
+            calling convention.
+          </p>
+          <p>
+            The interesting part is not the output string. It is the contrast in how each operating system expects
+            work to be described: syscall numbers and file descriptors on Linux, versus API functions, argument
+            registers, shadow space, and imported symbols on Windows.
+          </p>
+
+          <div class="project-facts">
+            <article>
+              <h3>Linux path</h3>
+              <p>Uses `rax`, `rdi`, `rsi`, and `rdx` to set up `sys_write`, then invokes `syscall` directly.</p>
+            </article>
+            <article>
+              <h3>Windows path</h3>
+              <p>Calls Win32 functions with `rcx`, `rdx`, `r8`, and `r9`, plus stack shadow space for `WriteFile`.</p>
+            </article>
+            <article>
+              <h3>Why it works well as a showcase</h3>
+              <p>The source is small enough to read in one sitting, but still exposes real platform-level details.</p>
+            </article>
+            <article>
+              <h3>Repository structure</h3>
+              <p>The repo includes `hello.asm`, `hello_windows.asm`, a tiny `main.c` harness, and generated outputs.</p>
+            </article>
+          </div>
+
+          <div class="project-stack">
+            <span>NASM</span>
+            <span>x86-64</span>
+            <span>Linux syscalls</span>
+            <span>Windows API</span>
+            <span>C interoperability</span>
+            <span>Console I/O</span>
+          </div>
+        </section>
+
+        <section class="project-article-panel" data-reveal>
+          <h2>Key takeaways</h2>
+          <ul class="callout-list">
+            <li>The Linux example is minimal because the kernel interface is exposed directly through `syscall`.</li>
+            <li>The Windows example is longer because console output is handled through imported system functions.</li>
+            <li>RIP-relative addressing keeps the string reference position-independent in both examples.</li>
+            <li>The project makes calling conventions easier to understand because each file has one job and very few moving parts.</li>
+          </ul>
+
+          <h2>Build flow</h2>
+          <ul class="callout-list">
+            <li>Linux: assemble `hello.asm`, link it with `main.c`, then run the executable from Linux or WSL.</li>
+            <li>Windows: assemble `hello_windows.asm`, link against `kernel32`, then run the resulting `.exe` in PowerShell.</li>
+            <li>Both paths print the same `Hello, World!` message, but they get there through different OS interfaces.</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <section class="code-showcase" data-reveal>
+      <div class="code-showcase-header">
+        <p class="eyebrow">Linux Example</p>
+        <h2>`hello.asm`</h2>
+        <p>
+          This routine is about as direct as it gets: load the write syscall number, point at the message, provide the
+          byte count, and hand control to the kernel.
+        </p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-label">
+          <span>hello.asm</span>
+          <span>Linux syscall path</span>
+        </div>
+        <pre><code class="has-line-numbers"><span class="code-line">; hello.asm - Hand-written NASM x86-64 Linux assembly routine</span>
+<span class="code-line">; This file implements `print_arken` entirely in assembly.</span>
+<span class="code-line">; It demonstrates Linux syscall usage, RIP-relative data access, and</span>
+<span class="code-line">; non-executable stack metadata in a minimal assembly project.</span>
+<span class="code-line"></span>
+<span class="code-line">global print_arken       ; export symbol for the C driver</span>
+<span class="code-line">section .data</span>
+<span class="code-line">    ; Define the message to be printed</span>
+<span class="code-line">    msg db "Hello, World!", 0xA</span>
+<span class="code-line"></span>
+<span class="code-line">    ; Calculate the length of the message</span>
+<span class="code-line">    len equ $ - msg</span>
+<span class="code-line"></span>
+<span class="code-line">section .text</span>
+<span class="code-line">print_arken:</span>
+<span class="code-line">    mov rax, 1          ; tell the kernel we want to write (syscall number for sys_write)</span>
+<span class="code-line">    mov rdi, 1          ; tell the kernel we want to write to stdout (file descriptor 1)</span>
+<span class="code-line">    lea rsi, [rel msg]  ; load the address of the message into rsi</span>
+<span class="code-line">    mov rdx, len        ; tell the kernel the length of the message</span>
+<span class="code-line">    syscall             ; invoke the kernel to perform the write operation</span>
+<span class="code-line">    ret                 ; return to caller</span>
+<span class="code-line"></span>
+<span class="code-line">; Tell the linker that this object does not require an executable stack.</span>
+<span class="code-line">; This avoids the `/usr/bin/ld: missing .note.GNU-stack section` warning.</span>
+<span class="code-line">; The GNU stack note is a special empty section used by the linker to infer</span>
+<span class="code-line">; whether the object needs an executable stack.</span>
+<span class="code-line">section .note.GNU-stack</span></code></pre>
+      </div>
+
+      <div class="output-block">
+        <div class="code-block-label">
+          <span>Example output</span>
+          <span>Linux run</span>
+        </div>
+        <pre><code>Hello, World!
+Hello, World!
+Hello, World!</code></pre>
+      </div>
+
+      <div class="code-notes">
+        <article>
+          <h3>Why the file stays small</h3>
+          <p>
+            Linux exposes output as a syscall, so the routine only needs to prepare registers and execute one kernel
+            instruction.
+          </p>
+        </article>
+        <article>
+          <h3>What is useful to notice</h3>
+          <p>
+            Lines 16 through 20 are the whole write operation. `lea rsi, [rel msg]` is the key memory access here,
+            and line 20 is the actual handoff to the kernel.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="code-showcase" data-reveal>
+      <div class="code-showcase-header">
+        <p class="eyebrow">Windows Example</p>
+        <h2>`hello_windows.asm`</h2>
+        <p>
+          The Windows version shows more ceremony because the program calls into imported API functions instead of
+          issuing a raw write syscall directly from the program body.
+        </p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-label">
+          <span>hello_windows.asm</span>
+          <span>Windows API path</span>
+        </div>
+        <pre><code class="has-line-numbers"><span class="code-line">extern GetStdHandle</span>
+<span class="code-line">extern WriteFile</span>
+<span class="code-line">extern ExitProcess</span>
+<span class="code-line"></span>
+<span class="code-line">; This code defines a simple Windows application in x86-64 assembly using NASM syntax.</span>
+<span class="code-line">; It demonstrates how to call Windows API functions to write a message to the console.</span>
+<span class="code-line">section .data</span>
+<span class="code-line">    ; Define the message as bytes.</span>
+<span class="code-line">    ; The string is followed by 0xA</span>
+<span class="code-line">    ; which is the newline character.</span>
+<span class="code-line">    msg db "Hello, World!", 0xA</span>
+<span class="code-line"></span>
+<span class="code-line">    ; Calculate the length of the message</span>
+<span class="code-line">    msg_len equ $ - msg</span>
+<span class="code-line"></span>
+<span class="code-line">; The .bss section is used for uninitialized data. Here we reserve space for a variable `written`</span>
+<span class="code-line">; that will hold the number of bytes written by WriteFile. We use `resd 1` to reserve space for</span>
+<span class="code-line">; one double word (4 bytes) since WriteFile expects a pointer to a DWORD to store the number of bytes written.</span>
+<span class="code-line">section .bss</span>
+<span class="code-line">    written resd 1</span>
+<span class="code-line"></span>
+<span class="code-line">; The .text section contains the executable code. We define the `main` function as the entry point of the program.</span>
+<span class="code-line">section .text</span>
+<span class="code-line">    global main</span>
+<span class="code-line"></span>
+<span class="code-line"></span>
+<span class="code-line">; The main function is the entry point of the program.</span>
+<span class="code-line">; It will call GetStdHandle to get the handle for standard output,</span>
+<span class="code-line">; then call WriteFile to write the message to standard output,</span>
+<span class="code-line">; and finally call ExitProcess to exit the program.</span>
+<span class="code-line">main:</span>
+<span class="code-line">    sub rsp, 40              ; Reserve shadow space and maintain 16-byte stack alignment</span>
+<span class="code-line"></span>
+<span class="code-line">    mov rcx, -11             ; GetStdHandle(STD_OUTPUT_HANDLE) where STD_OUTPUT_HANDLE is -11.</span>
+<span class="code-line">                             ;      Note: -11 is STD_OUTPUT_HANDLE, -10 is STD_INPUT_HANDLE</span>
+<span class="code-line">                             ;            and -12 is STD_ERROR_HANDLE.</span>
+<span class="code-line"></span>
+<span class="code-line">    call GetStdHandle        ; Get the handle for standard output, result is in rax</span>
+<span class="code-line"></span>
+<span class="code-line">    mov rbx, rax             ; Save the handle in rbx for later use</span>
+<span class="code-line"></span>
+<span class="code-line">    mov rcx, rbx             ; Set the handle as the first argument for WriteFile</span>
+<span class="code-line">    lea rdx, [rel msg]       ; Load the address of the message into rdx</span>
+<span class="code-line">    mov r8, msg_len          ; Set the length of the message as the third argument</span>
+<span class="code-line">    lea r9, [rel written]    ; Load the address of the variable to receive the number of bytes written</span>
+<span class="code-line"></span>
+<span class="code-line">    mov qword [rsp + 32], 0  ; Set the lpOverlapped parameter to NULL (0) for synchronous operation</span>
+<span class="code-line">    call WriteFile           ; Call WriteFile to write the message to standard output</span>
+<span class="code-line"></span>
+<span class="code-line">    mov ecx, 0               ; Set the exit code to 0</span>
+<span class="code-line">    call ExitProcess         ; Call ExitProcess to exit the program</span></code></pre>
+      </div>
+
+      <div class="output-block">
+        <div class="code-block-label">
+          <span>Example output</span>
+          <span>Windows run</span>
+        </div>
+        <pre><code>Hello, World!</code></pre>
+      </div>
+
+      <div class="code-notes">
+        <article>
+          <h3>Why the Windows version is longer</h3>
+          <p>
+            Console output is reached through system libraries, so the code has to set up arguments for multiple calls
+            and obey Windows x64 ABI requirements.
+          </p>
+        </article>
+        <article>
+          <h3>What stands out most</h3>
+          <p>
+            Lines 31 through 47 are mostly setup for API calls. `sub rsp, 40` and `mov qword [rsp + 32], 0` are there
+            to satisfy call-frame rules around alignment and shadow space before invoking `WriteFile`.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  {% include "footer.njk" %}
+
+  <script src="../scripts/main.js"></script>
+</body>
+
+</html>

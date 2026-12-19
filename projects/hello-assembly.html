@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Cayden Lunt" />
+  <meta name="theme-color" content="#07111f" />
+
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="description"
     content="HelloAssembly is a small NASM x86-64 project showing Linux syscall output and Windows API console output side by side, with the actual assembly source explained." />
   <meta name="keywords"
     content="HelloAssembly, NASM x86-64, Linux syscall assembly, Windows x64 assembly, Cayden Lunt assembly project" />
-  <meta name="theme-color" content="#07111f" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="HelloAssembly | NASM x86-64 Project Walkthrough" />
@@ -32,11 +33,6 @@
   <title>HelloAssembly | NASM x86-64 Project Walkthrough</title>
   <link rel="canonical" href="https://www.caydenlunt.com/projects/hello-assembly.html" />
   <link rel="manifest" href="../site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-    rel="stylesheet" />
   <link rel="stylesheet" href="../styles/normalize.css" />
   <link rel="stylesheet" href="../styles/main.css" />
   <link rel="stylesheet" href="../styles/large.css" media="(min-width: 768px)" />
@@ -81,30 +77,30 @@
     </script>
 </head>
 
-<body class="is-loading">
-  <div id="loader" aria-hidden="true">
-    <div class="loader-mark">CL</div>
-    <div class="loader-line"></div>
-    <p>Loading project...</p>
-  </div>
-
+<body>
+  <a class="skip" tabindex="0" href="#content-start">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="Back to portfolio">
+    <a class="brand" href="/#top">
       <span class="brand-mark">CL</span>
       <span class="brand-copy">
         <strong>Cayden Lunt</strong>
-        <span>Full-Stack Software Engineer</span>
+        <span>Flight Software &amp; Embedded Systems</span>
       </span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="../index.html#top">Overview</a>
-      <a href="../index.html#work">Projects</a>
-      <a href="../blog/">Blog</a>
-      <a href="../index.html#contact">Contact</a>
+      <a href="/#top">Overview</a>
+      <a href="/#work">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#certifications">Certifications</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </header>
 
+  <div id="content-start" tabindex="-1"></div>
   <main class="page-shell">
     <article class="project-article-shell" data-reveal>
       <div class="blog-breadcrumbs">
@@ -210,7 +206,7 @@
           <span>hello.asm</span>
           <span>Linux syscall path</span>
         </div>
-        <pre><code class="has-line-numbers"><span class="code-line">; hello.asm - Hand-written NASM x86-64 Linux assembly routine</span>
+        <pre tabindex="0"><code class="has-line-numbers"><span class="code-line">; hello.asm - Hand-written NASM x86-64 Linux assembly routine</span>
 <span class="code-line">; This file implements `print_arken` entirely in assembly.</span>
 <span class="code-line">; It demonstrates Linux syscall usage, RIP-relative data access, and</span>
 <span class="code-line">; non-executable stack metadata in a minimal assembly project.</span>
@@ -244,7 +240,7 @@
           <span>Example output</span>
           <span>Linux run</span>
         </div>
-        <pre><code>Hello, World!
+        <pre tabindex="0"><code>Hello, World!
 Hello, World!
 Hello, World!</code></pre>
       </div>
@@ -282,7 +278,7 @@ Hello, World!</code></pre>
           <span>hello_windows.asm</span>
           <span>Windows API path</span>
         </div>
-        <pre><code class="has-line-numbers"><span class="code-line">extern GetStdHandle</span>
+        <pre tabindex="0"><code class="has-line-numbers"><span class="code-line">extern GetStdHandle</span>
 <span class="code-line">extern WriteFile</span>
 <span class="code-line">extern ExitProcess</span>
 <span class="code-line"></span>
@@ -340,7 +336,7 @@ Hello, World!</code></pre>
           <span>Example output</span>
           <span>Windows run</span>
         </div>
-        <pre><code>Hello, World!</code></pre>
+        <pre tabindex="0"><code>Hello, World!</code></pre>
       </div>
 
       <div class="code-notes">
@@ -362,39 +358,39 @@ Hello, World!</code></pre>
     </section>
   </main>
 
-  <footer class="page-shell">
+  <footer id="contact" class="page-shell">
     <section class="site-footer" data-reveal>
       <p class="eyebrow">Contact</p>
       <div class="footer-copy">
-        <h2>Open to full-stack software engineering opportunities.</h2>
+        <h2>Connect with me about software engineering.</h2>
         <p>
-          I am especially interested in roles involving internal platforms, modern web applications, automation
-          systems, and software that makes team workflows faster and more reliable.
+          I am interested in flight software, embedded systems, automation, and reliable engineering tools, and welcome connections with others working in these areas.
         </p>
       </div>
 
       <div class="footer-actions">
-        <a class="button button-primary" href="https://www.linkedin.com/in/cayden-lunt-test-engineer" target="_blank"
+        <a class="button button-primary" href="https://www.linkedin.com/in/cl-software-engineer" target="_blank"
           rel="me noopener">
           Connect on LinkedIn
         </a>
         <div class="social-links">
           <a href="https://github.com/Hibob555556" target="_blank" rel="me noopener">
-            <img src="../images/github.svg" alt="GitHub" />
+            <img width="24" height="24" src="/images/github.svg" alt="" />
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/cayden-lunt-test-engineer" target="_blank" rel="me noopener">
-            <img src="../images/linkedin.svg" alt="LinkedIn" />
+          <a href="https://www.linkedin.com/in/cl-software-engineer" target="_blank" rel="me noopener">
+            <img width="24" height="24" src="/images/linkedin.svg" alt="" />
             LinkedIn
           </a>
         </div>
       </div>
 
       <p class="footer-note">
-        &copy;<span id="year">2026</span> Cayden Lunt | Utah, United States
+        &copy;<span id="year">2026</span> Cayden Lunt | Maryland, United States
       </p>
     </section>
   </footer>
+
 
   <script src="../scripts/main.js"></script>
 </body>
