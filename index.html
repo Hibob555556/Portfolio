@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Cayden Lunt" />
+  <meta name="theme-color" content="#07111f" />
+
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="description"
     content="Cayden Lunt is an embedded systems and flight software engineer, a software developer at MCSG Technologies supporting NASA Goddard Space Flight Center, and founder of Arkenex LLC." />
   <meta name="keywords"
     content="Cayden Lunt, cayden lunt, Cayden Lunt portfolio, software engineer, flight software, embedded systems, NASA cFS, embedded Linux, C, full-stack developer, TypeScript, C#, Python, Vue, Nuxt, Playwright" />
-  <meta name="theme-color" content="#07111f" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Cayden Lunt | Embedded Systems &amp; Flight Software Engineer" />
@@ -34,11 +35,6 @@
   <link rel="alternate" type="application/rss+xml" title="Cayden Lunt Blog RSS"
     href="https://www.caydenlunt.com/blog/feed.xml" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-    rel="stylesheet" />
   <link rel="stylesheet" href="styles/normalize.css" />
   <link rel="stylesheet" href="styles/main.css" />
   <link rel="stylesheet" href="styles/large.css" media="(min-width: 768px)" />
@@ -115,15 +111,10 @@
     </script>
 </head>
 
-<body class="is-loading">
-  <div id="loader" aria-hidden="true">
-    <div class="loader-mark">CL</div>
-    <div class="loader-line"></div>
-    <p>Loading selected work...</p>
-  </div>
-
+<body>
+  <a class="skip" tabindex="0" href="#content-start">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Back to top">
+    <a class="brand" href="/#top">
       <span class="brand-mark">CL</span>
       <span class="brand-copy">
         <strong>Cayden Lunt</strong>
@@ -132,17 +123,18 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="#top">Overview</a>
-      <a href="#work">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="blog/">Blog</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#stack">Stack</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="/#top">Overview</a>
+      <a href="/#work">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#certifications">Certifications</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </header>
 
+  <div id="content-start" tabindex="-1"></div>
   <main id="top" class="page-shell">
     <section class="hero section portfolio-overview">
       <article class="hero-copy" data-reveal>
@@ -153,8 +145,6 @@
         </p>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="https://www.upwork.com/services/product/development-it-cayden-2085083349560332802?ref=project_share"
-            target="_blank" rel="noopener sponsored">Book a Consultation</a>
           <a class="button button-primary" href="https://github.com/Hibob555556" target="_blank" rel="me noopener">
             View GitHub
           </a>
@@ -165,7 +155,7 @@
         </div>
 
         <p class="hero-text">
-          Currently contributing to the development, integration, and testing of NASA flight software systems, including the core Flight System (cFS), as an MCSG Technologies contractor.
+          Currently contributing to the development, integration, and testing of NASA flight software systems, including the core Flight System (cFS), as an MCSG Technologies contractor at the NASA Goddard Space Flight Center.
         </p>
 
         <ul class="hero-metrics">
@@ -186,21 +176,21 @@
         <div class="overview-notes">
           <article>
             <p class="card-kicker">Current role</p>
-            <h3>Supporting NASA flight software systems.</h3>
+            <h2>Supporting NASA flight software systems.</h2>
             <p>
               At MCSG Technologies, I contribute to flight software development, integration, and testing while improving embedded Linux reliability, system observability, and diagnostic capabilities.
             </p>
           </article>
           <article>
             <p class="card-kicker">What I build</p>
-            <h3>Practical tools with clear technical ownership.</h3>
+            <h2>Practical tools with clear technical ownership.</h2>
             <p>
               My work spans flight software integration, embedded Linux development environments, C firmware, system diagnostics, and engineering automation, supported by prior full-stack experience.
             </p>
           </article>
           <article>
             <p class="card-kicker">How I contribute</p>
-            <h3>Fast ramp-up, durable implementation.</h3>
+            <h2>Fast ramp-up, durable implementation.</h2>
             <p>
               I learn unfamiliar systems quickly, work comfortably across shifting requirements, and aim to leave
               software in a state that is easier for teams to trust, extend, and support.
@@ -208,27 +198,6 @@
           </article>
         </div>
       </article>
-    </section>
-
-    <section id="consulting" class="section" data-reveal>
-      <div class="consultation-banner">
-        <div class="consultation-copy">
-          <p class="eyebrow">Now available on Upwork</p>
-          <h2>Get a clear technical path before you commit to the build.</h2>
-          <p>Bring a website issue, testing gap, launch concern, or development question. Drawing on 6+ years of product testing across firmware and distributed cloud applications, I will help you investigate risk and leave with practical next steps.</p>
-          <ul class="consultation-outcomes">
-            <li>Website troubleshooting and development planning</li>
-            <li>Test plans, bug investigation, and QA strategy</li>
-            <li>Launch-readiness, workflow, and automation guidance</li>
-          </ul>
-        </div>
-        <div class="consultation-action">
-          <p class="card-kicker">$40 · 30 minutes</p>
-          <p>Personalized QA testing, user testing, and web programming advice from a software developer with a product testing background.</p>
-          <a class="button button-primary" href="https://www.upwork.com/services/product/development-it-cayden-2085083349560332802?ref=project_share" target="_blank" rel="noopener sponsored">View availability on Upwork</a>
-          <a class="text-link" href="blog/software-consultations-practical-technical-direction.html">Why I offer consultations →</a>
-        </div>
-      </div>
     </section>
 
     <section id="work" class="section">
@@ -550,7 +519,7 @@
           </ul>
         </div>
         <div class="certification-image-card">
-          <img src="images/certificate.png" alt="BYU Idaho Web & Computer Programming certificate" />
+          <img width="617" height="800" loading="lazy" src="images/certificate.png" alt="BYU Idaho Web & Computer Programming certificate" />
         </div>
       </div>
 
@@ -570,7 +539,7 @@
           </ul>
         </div>
         <div class="certification-image-card">
-          <img src="images/ISC2_CC.png" alt="ISC2 Certified in Cybersecurity credential" />
+          <img width="340" height="340" loading="lazy" src="images/ISC2_CC.png" alt="ISC2 Certified in Cybersecurity credential" />
         </div>
       </div>
     </section>
@@ -588,15 +557,11 @@
 
         <div class="blog-highlight-grid">
           <article class="blog-highlight-card" data-reveal>
-            <p class="card-kicker">August 2026</p>
-            <h3>Why I Am Offering Software Testing Consultations</h3>
-            <p>
-              How a focused technical conversation can turn a vague idea, architecture question, or automation problem
-              into a clearer plan with concrete next steps.
-            </p>
+            <p class="card-kicker">August 28, 2026</p>
+            <h3>Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions</h3>
+            <p>How a numeric board representation turns eight special-case wins into a general lesson about sums, indexes, and predicate logic.</p>
             <p class="project-links">
-              <a class="project-link-button project-link-button-accent"
-                href="blog/software-consultations-practical-technical-direction.html">Read the post</a>
+              <a class="project-link-button project-link-button-accent" href="blog/tic-tac-toe-meets-math.html">Read the post</a>
               <a class="project-link-button" href="blog/">View the blog</a>
             </p>
           </article>
@@ -711,18 +676,17 @@
       </div>
 
       <div class="footer-actions">
-        <a class="button button-primary" href="https://www.upwork.com/services/product/development-it-cayden-2085083349560332802?ref=project_share" target="_blank" rel="noopener sponsored">Book on Upwork</a>
         <a class="button button-primary" href="https://www.linkedin.com/in/cl-software-engineer" target="_blank"
           rel="me noopener">
           Connect on LinkedIn
         </a>
         <div class="social-links">
           <a href="https://github.com/Hibob555556" target="_blank" rel="me noopener">
-            <img src="images/github.svg" alt="GitHub" />
+            <img width="24" height="24" src="/images/github.svg" alt="" />
             GitHub
           </a>
           <a href="https://www.linkedin.com/in/cl-software-engineer" target="_blank" rel="me noopener">
-            <img src="images/linkedin.svg" alt="LinkedIn" />
+            <img width="24" height="24" src="/images/linkedin.svg" alt="" />
             LinkedIn
           </a>
         </div>
@@ -733,6 +697,7 @@
       </p>
     </section>
   </footer>
+
 
   <script src="scripts/main.js"></script>
 </body>

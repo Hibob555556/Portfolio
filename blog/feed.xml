@@ -7,7 +7,6 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 28 Aug 2026 00:00:00 GMT</lastBuildDate>
     <ttl>1440</ttl>
-
     <item>
       <title>Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions</title>
       <link>https://www.caydenlunt.com/blog/tic-tac-toe-meets-math.html</link>
@@ -15,31 +14,20 @@
       <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
       <description>How a numeric board representation turns Tic-Tac-Toe win detection into a lesson about sums, indexes, and predicate logic.</description>
     </item>
-
-    <item>
-      <title>Why I Am Offering Software Testing Consultations</title>
-      <link>https://www.caydenlunt.com/blog/software-consultations-practical-technical-direction.html</link>
-      <guid>https://www.caydenlunt.com/blog/software-consultations-practical-technical-direction.html</guid>
-      <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
-      <description>How a focused QA conversation can turn a website issue, testing gap, or launch concern into a practical plan.</description>
-    </item>
-
     <item>
       <title>JavaScript vs WebAssembly: What a Water Simulation Actually Teaches Us</title>
       <link>https://www.caydenlunt.com/blog/javascript-vs-webassembly-water-simulation.html</link>
       <guid>https://www.caydenlunt.com/blog/javascript-vs-webassembly-water-simulation.html</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
-      <description>An interactive, like-for-like water solver experiment about what WASM improves, what it does not, and how to measure the difference honestly.</description>
+      <description>What an interactive water simulation reveals about honest JavaScript and WebAssembly performance measurement.</description>
     </item>
-
     <item>
       <title>Building Observable Incident Alerts with FastAPI, Kubernetes, Prometheus, and Grafana</title>
       <link>https://www.caydenlunt.com/blog/building-observable-incident-alerts-fastapi-kubernetes-prometheus-grafana.html</link>
       <guid>https://www.caydenlunt.com/blog/building-observable-incident-alerts-fastapi-kubernetes-prometheus-grafana.html</guid>
       <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
-      <description>How SmokeStack Ops turns simulated grill telemetry into a Kubernetes observability workflow with per-pod Prometheus scraping, Grafana dashboards, alert rules, and runbooks.</description>
+      <description>Building observable incident alerts with FastAPI, Kubernetes, Prometheus, and Grafana in the SmokeStack Ops portfolio project.</description>
     </item>
-
     <item>
       <title>Building ArkenDriver: Lessons Learned from Writing a WebDriver Client in Rust</title>
       <link>https://www.caydenlunt.com/blog/building-arkendriver-lessons-learned.html</link>
@@ -47,15 +35,13 @@
       <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
       <description>Lessons learned from building ArkenDriver, a from-scratch Rust browser automation framework that communicates directly with the W3C WebDriver protocol.</description>
     </item>
-
     <item>
       <title>Building IronCanvas: Learning Geometry and WebAssembly Through a Browser-Based Graphics Experiment</title>
       <link>https://www.caydenlunt.com/blog/building-ironcanvas-geometry-webassembly.html</link>
       <guid>https://www.caydenlunt.com/blog/building-ironcanvas-geometry-webassembly.html</guid>
       <pubDate>Sat, 16 May 2026 00:00:00 GMT</pubDate>
-      <description>How a small Rust and WebAssembly graphics experiment is helping me understand vertices, transformations, browser rendering, and memory interaction.</description>
+      <description>Building IronCanvas, a Rust and WebAssembly graphics experiment for learning browser-based geometry, transformations, and canvas rendering.</description>
     </item>
-
     <item>
       <title>Learning Systems Through Search: Building PgSeek with PostgreSQL, TypeScript, Docker, and Containers</title>
       <link>https://www.caydenlunt.com/blog/learning-search-systems-with-pgsearch.html</link>
@@ -63,7 +49,6 @@
       <pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
       <description>How building PgSeek became a hands-on way to learn PostgreSQL-backed application design, TypeScript, Docker, and containerized development.</description>
     </item>
-
     <item>
       <title>From Commit to Package: Building and Shipping a QR Code Generator with CI/CD</title>
       <link>https://www.caydenlunt.com/blog/from-commit-to-package-building-and-shipping-a-qr-code-generator-with-ci-cd.html</link>
@@ -71,15 +56,13 @@
       <pubDate>Sun, 26 Apr 2026 00:00:00 GMT</pubDate>
       <description>How QRGenerator and QuickQRForge demonstrate the difference between working code and software that is packaged, automated, and shipped with CI/CD.</description>
     </item>
-
     <item>
       <title>Why Learning Assembly Still Matters (A Developer's Perspective)</title>
       <link>https://www.caydenlunt.com/blog/why-learning-assembly-still-matters.html</link>
       <guid>https://www.caydenlunt.com/blog/why-learning-assembly-still-matters.html</guid>
       <pubDate>Wed, 15 Apr 2026 00:00:00 GMT</pubDate>
-      <description>Why even a small assembly project can change how you think about memory, operating systems, debugging, and performance.</description>
+      <description>Why learning assembly still matters for modern developers, even if you never write production systems in it.</description>
     </item>
-
     <item>
       <title>How I Earned My Web &amp; Computer Programming Certificate from BYU Idaho</title>
       <link>https://www.caydenlunt.com/blog/byu-idaho-web-computer-programming-certification.html</link>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {% include "meta.njk" %}
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="description"
+    content="Blog posts from Cayden Lunt on software engineering growth, technical milestones, certifications, and project lessons learned." />
+  <meta name="keywords"
+    content="Cayden Lunt blog, software engineering blog, BYU Idaho web and computer programming, developer writing, engineering notes" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cayden Lunt Blog | Software Engineering Notes" />
+  <meta property="og:description"
+    content="Writing from Cayden Lunt on software engineering, certifications, technical growth, and practical product work." />
+  <meta property="og:url" content="https://www.caydenlunt.com/blog/" />
+  <meta property="og:site_name" content="Cayden Lunt Portfolio" />
+  <meta property="fb:app_id" content="966242223397117" />
+  <meta property="og:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cayden Lunt software engineer portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cayden Lunt Blog | Software Engineering Notes" />
+  <meta name="twitter:description"
+    content="Software engineering notes from Cayden Lunt on growth, certifications, and practical engineering work." />
+  <meta name="twitter:image" content="https://www.caydenlunt.com/images/og-card.svg" />
+  <title>Cayden Lunt Blog | Software Engineering Notes</title>
+  <link rel="canonical" href="https://www.caydenlunt.com/blog/" />
+  <link rel="alternate" type="application/rss+xml" title="Cayden Lunt Blog RSS"
+    href="https://www.caydenlunt.com/blog/feed.xml" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../styles/normalize.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/large.css" media="(min-width: 768px)" />
+  <link rel="icon" href="../images/portfolio.ico" type="image/x-icon" />
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Blog",
+            "@id": "https://www.caydenlunt.com/blog/#blog",
+            "url": "https://www.caydenlunt.com/blog/",
+            "name": "Cayden Lunt Blog",
+            "description": "Writing on software engineering growth, technical milestones, and project lessons learned.",
+            "publisher": {
+              "@type": "Person",
+              "name": "Cayden Lunt",
+              "url": "https://www.caydenlunt.com/"
+            }
+          }
+        ]
+      }
+    </script>
+</head>
+
+<body>
+  <a class="skip" tabindex="0" href="#content-start">Skip to content</a>
+  {% include "header.njk" %}
+  <div id="content-start" tabindex="-1"></div>
+  <main class="page-shell">
+    <section class="hero section portfolio-overview">
+      <article class="hero-copy" data-reveal>
+        <p class="eyebrow">Blog</p>
+        <h1>Software engineering notes, milestones, and lessons learned.</h1>
+        <p class="hero-text">
+          A growing collection of posts on technical growth, certifications, projects, and the work behind becoming a
+          stronger software engineer.
+        </p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="blog-list">
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">August 28, 2026</p>
+          <h2>Tic-Tac-Toe Meets Math: Avoiding Hard-Coded Win Conditions</h2>
+          <p>How a numeric board representation turns eight special-case wins into a general lesson about sums, indexes, and predicate logic.</p>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent" href="tic-tac-toe-meets-math.html">Read the post</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">July 15, 2026</p>
+          <h2>JavaScript vs WebAssembly: What a Water Simulation Actually Teaches Us</h2>
+          <p>An interactive, like-for-like water solver experiment about what WASM improves, what it does not, and how to measure the difference honestly.</p>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent" href="javascript-vs-webassembly-water-simulation.html">Read the post</a>
+            <a class="project-link-button" href="https://water.caydenlunt.com" target="_blank" rel="noopener">View the live demo</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">July 7, 2026</p>
+          <h2>Building Observable Incident Alerts with FastAPI, Kubernetes, Prometheus, and Grafana</h2>
+          <p>
+            How SmokeStack Ops turns simulated grill telemetry into a Kubernetes observability workflow with per-pod
+            Prometheus scraping, Grafana dashboards, alert rules, and runbooks.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/blog/smokestack_ops_hero.webp"
+              alt="Smokestack Ops blog preview image representing industrial monitoring and observability dashboards" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="building-observable-incident-alerts-fastapi-kubernetes-prometheus-grafana.html">Read the post</a>
+            <a class="project-link-button" href="../index.html#work">View projects</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">June 1, 2026</p>
+          <h2>Building ArkenDriver: Lessons Learned from Writing a WebDriver Client in Rust</h2>
+          <p>
+            What building a from-scratch Rust browser automation framework taught me about WebDriver protocol design,
+            typed APIs, driver setup, testability, and framework architecture.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/blog/arkendriver_hero.jpg"
+              alt="ArkenDriver blog preview image for the Rust browser automation lessons learned post" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="building-arkendriver-lessons-learned.html">Read the post</a>
+            <a class="project-link-button" href="https://github.com/Hibob555556/ArkenDriver" target="_blank"
+              rel="noopener">View the project</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">May 16, 2026</p>
+          <h2>Building IronCanvas: Learning Geometry and WebAssembly Through a Browser-Based Graphics Experiment</h2>
+          <p>
+            A look at using Rust, WebAssembly, and canvas rendering to learn vertices, transformations, browser
+            rendering, and memory interaction from first principles.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/blog/IronCanvas_Hero.webp"
+              alt="IronCanvas browser graphics experiment hero image showing Rust and WebAssembly geometry work" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="building-ironcanvas-geometry-webassembly.html">Read the post</a>
+            <a class="project-link-button" href="https://vertex.caydenlunt.com" target="_blank" rel="noopener">View the
+              live demo</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">May 12, 2026</p>
+          <h2>Learning Systems Through Search: Building PgSeek with PostgreSQL, TypeScript, Docker, and Containers</h2>
+          <p>
+            How building PgSeek became a hands-on way to learn PostgreSQL-backed application design, TypeScript,
+            Docker, and containerized development.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/PgSearchHero.webp"
+              alt="PgSeek blog preview image for the PostgreSQL and containerized development post" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="learning-search-systems-with-pgsearch.html">Read the post</a>
+            <a class="project-link-button" href="https://github.com/Hibob555556/PgSeek" target="_blank"
+              rel="noopener">View the project</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">April 26, 2026</p>
+          <h2>From Commit to Package: Building and Shipping a QR Code Generator with CI/CD</h2>
+          <p>
+            A case study in turning a simple QR code utility into a packaged, publicly distributed Python project with
+            CI/CD and repeatable release automation.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/blog/quick_qr_forge_hero.jpg"
+              alt="QuickQRForge hero image for the CI/CD and Python packaging blog post" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="from-commit-to-package-building-and-shipping-a-qr-code-generator-with-ci-cd.html">Read the post</a>
+            <a class="project-link-button" href="https://pypi.org/project/QuickQRForge/" target="_blank"
+              rel="noopener">View the package</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">April 15, 2026</p>
+          <h2>Why Learning Assembly Still Matters (A Developer's Perspective)</h2>
+          <p>
+            A practical reflection on what a small NASM project taught me about memory, operating systems, debugging,
+            and performance.
+          </p>
+          <div class="blog-card-image">
+            <img src="../images/blog/hero.webp"
+              alt="Abstract low-level programming themed image for the Why Learning Assembly Still Matters post" />
+          </div>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="why-learning-assembly-still-matters.html">Read the post</a>
+            <a class="project-link-button" href="../projects/hello-assembly.html">View the related project</a>
+          </p>
+        </article>
+
+        <article class="blog-list-card" data-reveal>
+          <p class="card-kicker">April 14, 2026</p>
+          <h2>How I Earned My Web &amp; Computer Programming Certificate from BYU Idaho</h2>
+          <p>
+            What the program covered, what I actually learned from it, and how it helped shape the foundation I use in
+            software engineering work today.
+          </p>
+          <p class="project-links">
+            <a class="project-link-button project-link-button-accent"
+              href="byu-idaho-web-computer-programming-certification.html">Read the post</a>
+            <a class="project-link-button" href="../index.html">Back to portfolio</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  {% include "footer.njk" %}
+
+  <script src="../scripts/main.js"></script>
+</body>
+
+</html>
